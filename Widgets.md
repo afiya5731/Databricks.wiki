@@ -9,3 +9,70 @@ There are 4 types of widgets:
 * dropdown: Select a value from a list of provided values.
 * combobox: Combination of text and dropdown. Select a value from a provided list or input one in the text box.
 * multiselect: Select one or more values from a list of provided values.
+
+***
+## Create widgets 
+
+CREATE A NEW NOTEBOOK IN DATABRICKS
+
+**Python**
+dbutils.widgets.dropdown("state", "CA", ["CA", "IL", "MI", "NY", "OR", "VA"])
+
+**SQL**
+%sql
+CREATE WIDGET DROPDOWN state DEFAULT "CA" CHOICES SELECT * FROM (VALUES ("CA"), ("IL"), ("MI"), ("NY"), ("OR"), ("VA"))
+
+
+<img width="218" height="144" alt="image" src="https://github.com/user-attachments/assets/fd996c07-1091-4fb9-8e23-788d33ca00b6" />
+
+You can access the current value of the widget or get a mapping of all widgets:
+
+**Python**
+
+dbutils.widgets.get("state")
+dbutils.widgets.getAll()
+
+**SQL**
+SELECT :state
+
+Finally, you can remove a widget or all widgets in a notebook:
+
+**Python**
+dbutils.widgets.remove("state")
+dbutils.widgets.removeAll()
+
+**SQL**
+REMOVE WIDGET state
+
+* Create a dropdown widget of all databases in the current catalog:
+
+**Python**
+_dbutils.widgets.dropdown("database", "default", [database[0] for database in spark.catalog.listDatabases()])_
+
+* Create a text widget to manually specify a table name:
+
+**Python**
+_dbutils.widgets.text("table", "")_
+
+* Run a SQL query to see all tables in a database (selected from the dropdown list):
+
+**SQL**
+`SHOW TABLES IN IDENTIFIER(:database)`
+
+note
+You must use the SQL IDENTIFIER() clause to parse strings as object identifiers such names for databases, tables, views, functions, columns, and fields.
+
+Manually enter a table name into the table widget.
+
+* Create a text widget to specify a filter value:
+
+**Python**
+_dbutils.widgets.text("filter_value", "")_
+
+* Preview the contents of a table without needing to edit the contents of the query:
+
+SQL
+SELECT *
+FROM IDENTIFIER(:database || '.' || :table)
+WHERE col == :filter_value
+LIMIT 100
