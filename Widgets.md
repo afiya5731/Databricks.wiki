@@ -76,3 +76,66 @@ SELECT *
 FROM IDENTIFIER(:database || '.' || :table)
 WHERE col == :filter_value
 LIMIT 100
+
+***
+# Example: Create a transformation widget for car dataset from Kaggle
+**1. Creating Functions to define all the tranformations**
+
+from pyspark.sql.functions import col, avg, count,round
+
+def show_all_data(dataframe):
+  """Returns the original DataFrame."""
+  print("Showing all car data:")
+  return dataframe
+
+def top_10_by_horsepower(dataframe):
+  """Returns the top 10 cars by horsepower."""
+  print("Showing top 10 cars by Horsepower:")
+  return dataframe.orderBy(col("Engine HP").desc()).limit(10)
+
+def average_price_by_fuel_type(dataframe):
+  """Calculates the average price by fuel type."""
+  print("Calculating average price by Fuel_Type:")
+  return dataframe.groupBy("Engine Fuel Type").agg(round(avg("MSRP"),2).alias("average_price"))
+
+def count_cars_by_brand(dataframe):
+  """Counts the number of cars for each brand."""
+  print("Counting cars by Brand:")
+  return dataframe.groupBy("Make").agg(count("*").alias("car_count")).orderBy(col("car_count").desc())
+
+
+**2. Creating Dropdown Widgets**
+
+dbutils.widgets.dropdown(
+  "transformation",
+  "Show All Data",
+  ["Show All Data", "Top 10 by Horsepower", "Average Price by Fuel Type", "Count Cars by Brand"],
+  "Select a Transformation"
+)
+
+<img width="286" height="113" alt="image" src="https://github.com/user-attachments/assets/a0b79539-2274-4457-829f-91c944ece660" />
+
+
+**3. Applying transformation on selected column**
+
+selected_transformation = dbutils.widgets.get("transformation")
+result_df = None
+
+if selected_transformation == "Show All Data":
+  result_df = show_all_data(df)
+elif selected_transformation == "Top 10 by Horsepower":
+  result_df = top_10_by_horsepower(df)
+elif selected_transformation == "Average Price by Fuel Type":
+  result_df = average_price_by_fuel_type(df)
+elif selected_transformation == "Count Cars by Brand":
+  result_df = count_cars_by_brand(df)
+else:
+  print("Invalid transformation selected.")
+
+if result_df:
+  display(result_df)
+
+
+<img width="280" height="124" alt="image" src="https://github.com/user-attachments/assets/f8a9f2e5-c017-42ca-91de-f5167248b7bc" />
+
+https://www.awesomescreenshot.com/video/44256138?key=9eba07477eb7c4e625f04c6eab84c35c
