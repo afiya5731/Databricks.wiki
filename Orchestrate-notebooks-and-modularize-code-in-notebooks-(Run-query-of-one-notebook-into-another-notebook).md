@@ -12,6 +12,23 @@ Notebook import example
 
 Because both notebooks are in the same directory in the workspace, use the prefix ./ in ./shared-code-notebook to indicate that the path should be resolved relative to the currently running notebook. You can organize notebooks into directories, such as %run ./dir/notebook, or use an absolute path like %run /Users/username@organization.com/directory/notebook.
 
+
+
+
+
+***
+# 
+<img width="1400" height="500" alt="image" src="https://github.com/user-attachments/assets/c3a445b0-10b5-4fe8-b885-5299fe7c52e5" />
+
+<img width="1400" height="500" alt="image" src="https://github.com/user-attachments/assets/68e3e4a7-fdc2-49ad-8026-24dba03ad5a4" />
+
+
+<img width="1400" height="600" alt="image" src="https://github.com/user-attachments/assets/fb13cff2-e723-4a86-97be-2ec6b04c70c0" />
+
+
+***
+
+
 # dbutils.notebook.run()
 
 The dbutils.notebook API complements %run because it lets you pass parameters to and return values from a notebook. This allows you to build complex workflows and pipelines with dependencies. For example, you can get a list of files in a directory and pass the names to another notebook, which is impossible with %run. You can also create if-then-else workflows based on return values.
